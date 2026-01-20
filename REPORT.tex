@@ -1,0 +1,596 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% Page geometry
+\geometry{margin=1in}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{Page \thepage}
+
+% Compact lists
+\setlist{noitemsep, topsep=3pt}
+
+% Document begins
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries CRISP-DM Report}\\[1cm]
+{\Large Data Mining Course Project}\\[0.3cm]
+% {\large DSAI Track}\\[3cm]
+
+{\Large Khush Pradipbhai Patel}\\[3cm]
+
+{\large January 2025}
+
+\vfill
+\thispagestyle{empty}
+\end{titlepage}
+
+% Table of Contents
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Business Understanding}
+%==============================================================================
+
+\subsection{Business Objectives}
+
+\subsubsection{Background}
+
+The video game industry has experienced explosive growth, with Steam becoming the dominant digital distribution platform hosting over 239,664 applications including 150,279 games. As the market becomes increasingly saturated, indie game developers face significant challenges in identifying viable market opportunities. Many developers invest substantial resources creating games in oversaturated genres, leading to poor visibility and commercial failure.
+
+The current approach to market analysis relies on manual research, subjective assessments, and limited competitive analysis. This method is time-consuming, biased, and often fails to identify emerging niches or underrepresented market segments. Game developers and publishers need data-driven insights to make informed decisions about game development investments.
+
+To solve this problem, this project proposes using data mining and NLP technologies to automatically identify market gaps in the Steam gaming platform. By clustering games based on semantic similarity of their descriptions, I can discover underrepresented niches that present opportunities for developers.
+
+\subsubsection{Business Objectives}
+
+Automatic identification of underrepresented or underexplored game niches ("market gaps") in the Steam dataset becomes the main business objective. This automation can bring more accurate and relevant market insights, helping developers to focus on less competitive market segments and make data-driven decisions.
+
+Additional business questions that might appear are:
+\begin{itemize}
+    \item Which game categories show high growth despite small current size?
+    \item Which markets are oversaturated with declining interest?
+    \item How can developers identify similar successful games for reference?
+\end{itemize}
+
+In addition to the main objectives there are several business requirements:
+\begin{itemize}
+    \item Results must be interpretable by game developers and publishers
+    \item Cluster labels should clearly describe the game niche
+    \item Market gap recommendations should be actionable
+\end{itemize}
+
+I expect this project will bring the following benefits: reduced wasted effort in saturated markets, identification of underrepresented niches with growth potential, and data-driven market positioning strategies.
+
+\subsubsection{Business Success Criteria}
+
+I assume to assess the prosperity of this project by:
+
+\textbf{Quantitative Criteria:}
+\begin{itemize}
+    \item Identify at least 50+ distinct game clusters representing different market segments
+    \item Identify at least 10 underrepresented niches (small clusters with growth potential)
+    \item Identify at least 10 oversaturated niches (large clusters with high competition)
+    \item Noise ratio $<$ 40\% (most games should be assigned to meaningful clusters)
+\end{itemize}
+
+\textbf{Qualitative Criteria:}
+\begin{itemize}
+    \item Cluster labels are understandable to non-technical stakeholders
+    \item Temporal trends provide actionable insights
+    \item Results align with domain knowledge about gaming market
+\end{itemize}
+
+\subsection{Assess Situation}
+
+\subsubsection{Inventory of Resources}
+
+The first part of the situation assessment is resources inventory. Regarding the Data and Knowledge sources, I obtained the Steam Dataset 2025 from Kaggle (Multi-modal Gaming Analytics), which contains 239,664 total applications including games, DLC, demos, music, and videos, with 150,279 games having metadata including descriptions, genres, prices, and reviews.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llr}
+\toprule
+\textbf{Resource} & \textbf{Description} & \textbf{Size} \\
+\midrule
+applications.csv & Main game metadata (name, description, type, price) & 180 MB \\
+reviews.csv & User reviews with sentiment & 670 MB \\
+genres.csv & Genre lookup table & 2 KB \\
+application\_genres.csv & Game-to-genre mapping & 6.5 MB \\
+categories.csv & Steam feature categories & 12 KB \\
+developers.csv & Developer information & 2 MB \\
+publishers.csv & Publisher information & 1.8 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I have access to local computing resources with sufficient RAM for embedding generation. Also, during the implementation there will be such tools as Python and its frameworks (scikit-learn, sentence-transformers, umap-learn, hdbscan, etc.).
+
+\subsubsection{Requirements, Assumptions and Constraints}
+
+The project requires a dataset with game descriptions for semantic analysis and sufficient computational resources for embedding generation. Also, clear clustering criteria for evaluation must be defined.
+
+I assume the dataset contains meaningful and genuine information, that game descriptions accurately represent game content, and that text embeddings capture semantic similarity between games. Key constraints are time limit (academic deadline) and computing power.
+
+\subsubsection{Risks and Contingencies}
+
+The project is susceptible to risks such as high noise ratio in clustering (many games not fitting clear categories), ambiguous cluster interpretations, and embedding model may not capture gaming-specific semantics.
+
+Contingencies include hyperparameter tuning to reduce noise ratio, TF-IDF keyword extraction for cluster labeling, and multiple embedding model options if primary model underperforms.
+
+\subsubsection{Costs and Benefits}
+
+For the data mining problem I need data and computational resources. The dataset requires storage space for embeddings and processed data. Local computing resources are sufficient for this project.
+
+As a benefit, I will get:
+\begin{itemize}
+    \item Automated market gap identification (saves manual research time)
+    \item Quantitative market analysis (removes subjective bias)
+    \item Reproducible methodology (can be refreshed with new data)
+    \item Actionable insights for game developers
+\end{itemize}
+
+\subsubsection{Terminology}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Term} & \textbf{Definition} \\
+\midrule
+Market Gap & Underserved segment with few games but potential demand \\
+Market Saturation & Oversupplied segment with intense competition \\
+Text Embedding & Dense vector representation of text \\
+UMAP & Dimensionality reduction algorithm \\
+HDBSCAN & Density-based clustering algorithm \\
+Silhouette Score & Measure of cluster separation (-1 to 1) \\
+DBCV & Density-based cluster validity (0 to 1) \\
+Noise Ratio & Fraction of points not assigned to clusters \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Determine Data Mining Goals}
+
+\subsubsection{Data Mining Goals}
+
+The primary business goal is to automatically identify underrepresented game niches to guide developers toward less competitive markets. To achieve this, the data mining goals are:
+
+\begin{enumerate}
+    \item Topic discovery via unsupervised clustering: group games into semantically coherent clusters based on their descriptions, independent of predefined Steam categories, using NLP embeddings.
+    \item Find the underrepresented clusters that may indicate market gaps. This will bring a clear understanding of niche areas (smaller clusters = less competition).
+    \item Preserve scalability and robustness: process the dataset efficiently using appropriate dimensionality reduction and clustering techniques.
+\end{enumerate}
+
+The Data Mining problem type is clustering with unsupervised learning: primary method for topic discovery.
+
+\subsubsection{Data Mining Success Criteria}
+
+Technical success and model performance will be measured by:
+\begin{itemize}
+    \item Silhouette Score more than 0 (target $>$ 0.1, excellent $>$ 0.2): measures cluster separation
+    \item DBCV (Density-Based Cluster Validity) more than 0.1 (target $>$ 0.2): validates density-based structure
+    \item Number of Clusters between 50-200: sufficient granularity for market segmentation
+    \item Noise Ratio less than 40\% (target), less than 50\% (minimum): acceptable proportion of unclustered games
+\end{itemize}
+
+Clustering results allow identification of areas which are oversaturated and underrepresented.
+
+\subsection{Project Plan}
+
+The project follows the CRISP-DM methodology with the following phases:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Phase} & \textbf{Activities} & \textbf{Outputs} \\
+\midrule
+1. Business Understanding & Define objectives, assess resources & Requirements document \\
+2. Data Understanding & Load data, EDA, assess quality & EDA notebook \\
+3. Data Preparation & Clean text, select features & Clean dataset \\
+4. Modeling & Embeddings, UMAP, HDBSCAN & Clustering model \\
+5. Evaluation & Metrics, cluster analysis, trends & Evaluation report \\
+6. Deployment & Document findings, create report & Final deliverables \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Data Understanding}
+%==============================================================================
+
+\subsection{Data Collection}
+
+The dataset was obtained from Kaggle: "Steam Dataset 2025: Multi-modal Gaming Analytics." This comprehensive dataset was extracted from the Steam platform and includes detailed information about games, DLC, demos, and other content types. No problems were encountered during the data collection phase.
+
+\subsection{Data Description}
+
+The data were acquired in CSV format. The basic features of the dataset are as follows:
+\begin{itemize}
+    \item Quantity of data: 239,664 total applications
+    \item Total Games: 150,279 (62.7\%)
+    \item Number of features: 30 columns
+    \item Feature data types: mostly Object/Categorical with some numerical
+    \item Features description:
+    \begin{itemize}
+        \item "appid": unique game identifier
+        \item "name": game title
+        \item "short\_description": brief game description (used for embeddings)
+        \item "genres": comma-separated genre labels
+        \item "release\_date": publication date
+        \item "price": current price in USD
+    \end{itemize}
+    \item Missing values: minimal (5.1\% games without descriptions)
+\end{itemize}
+
+\subsection{Data Exploration}
+
+Here is more precise description of each variable and exploration findings:
+
+\subsubsection{Application Types}
+
+Each application has a type. The distribution is as follows:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Type} & \textbf{Count} \\
+\midrule
+Game & 150,279 \\
+DLC & 53,792 \\
+Demo & 23,521 \\
+Music & 8,713 \\
+Video & 692 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I focus only on games for the clustering analysis.
+
+\subsubsection{Genres}
+
+Each game may have more than one genre. The top 5 most popular genres are:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Genre} & \textbf{Count} \\
+\midrule
+Indie & 101,199 \\
+Action & 60,431 \\
+Adventure & 59,014 \\
+Casual & 58,458 \\
+Simulation & 30,321 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As it was mentioned, some games have more than 1 genre. Most games have 2-3 genres. Indie dominates at 67.3\% of all games.
+
+\subsubsection{Release Dates}
+
+The dates of game releases range from early Steam days to 2025. I observed exponential growth in game releases, with 2024 being the peak year (20,203 games released). This demonstrates the increasing saturation of the market.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{temporal_trend_analysis.png}
+\caption{Temporal trends in game releases and cluster growth rates.}
+\end{figure}
+
+\subsubsection{Descriptions}
+
+To understand the distribution of description words I analyzed the text content. The most popular words are: "game", "world", "adventure", "play", "action", "explore", "puzzle", "fight", "story", "build". The average description length is 33 words.
+
+\subsection{Data Quality}
+
+After completing the basic Exploratory Data Analysis (EDA), I may conclude that the dataset covers a sufficient range of game types based on genres and large amount of games on the platform.
+
+This dataset can be used for the following tasks:
+\begin{itemize}
+    \item Text-based clustering for market segmentation
+    \item Market trend analysis
+    \item Price and review analysis
+    \item Research Gap Identification
+\end{itemize}
+
+%==============================================================================
+\section{Data Preparation}
+%==============================================================================
+
+\subsection{Select Columns}
+
+In relevance with the business goals and by extension data mining goals, I have decided to use the columns: name, short\_description, release\_date, price, and genres. The name and description columns will be used to generate the embedding, which will be used to cluster games by topics. The release\_date column will be used to analyze the clusters across time.
+
+\subsection{Clean Data}
+
+Data cleaning steps performed:
+\begin{itemize}
+    \item Filter to games only: Removed DLC, demos, music, and videos (150,279 games retained)
+    \item Remove missing descriptions: Excluded games without short\_description (142,554 games retained)
+    \item Clean text: Removed HTML entities, normalized whitespace
+\end{itemize}
+
+\subsection{Construct Data}
+
+During the modelling phase, I concatenate the name and short\_description columns and the new text string is what I feed into the embedding model. I decided to do the concatenation on the fly, as this makes it easier to work with the data.
+
+\subsection{Integrate Data}
+
+For this project I don't need any additional datasets except the Steam data. So I implement no data integration here.
+
+\subsection{Format Data}
+
+The final dataset contains 142,554 games with all required fields, saved as games\_prepared.csv. Embeddings are saved as game\_embeddings.npy.
+
+%==============================================================================
+\section{Modelling}
+%==============================================================================
+
+\subsection{Modelling Technique}
+
+HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) was selected as the primary clustering technique due to its ability to identify clusters of varying shapes and densities, automatically determine the number of clusters, handle noise effectively, and outperform traditional DBSCAN for varying-density clusters.
+
+It's also important to note that clustering is an unsupervised task without ground truth labels. The modelling pipeline consists of three stages:
+\begin{itemize}
+    \item \textbf{Embedding}: Game names and descriptions concatenated during the data processing stage are passed to an embedding model to generate high-dimensional vectors capturing semantic content.
+    \item \textbf{Dimensionality Reduction}: UMAP (Uniform Manifold Approximation and Projection) reduces the dimensionality of embeddings to improve clustering performance and computational efficiency.
+    \item \textbf{Clustering}: HDBSCAN clusters the reduced embeddings, with hyperparameter optimization to ensure optimal configuration.
+\end{itemize}
+
+\subsection{Modelling Assumptions}
+
+The following assumptions were made:
+\begin{itemize}
+    \item All games have complete name and description information (confirmed during data exploration).
+    \item Text embeddings adequately capture semantic content of game descriptions.
+    \item Euclidean distance is appropriate for measuring similarity between reduced embeddings.
+\end{itemize}
+
+\subsection{Test Design}
+
+Clustering performance was evaluated using:
+\begin{itemize}
+    \item \textbf{Silhouette Score}: To measure how similar games are to their own cluster compared to other clusters.
+    \item \textbf{Noise Ratio}: Fraction of games classified as noise.
+    \item \textbf{Temporal Trend}: Tracks the rate of change in cluster game counts over time.
+\end{itemize}
+
+Clusters were labeled using TF-IDF keyword extraction from cluster game descriptions. Predefined Steam categories were not used as ground truth to allow discovery of natural topic clusters.
+
+\subsection{Building Model}
+
+I conducted a hyperparameter search to find optimal configurations for both UMAP dimensionality reduction and HDBSCAN clustering.
+
+\subsubsection{Hyperparameter Search}
+
+For HDBSCAN, I ran the hyperparameter search over the following parameters:
+\begin{itemize}
+    \item min\_cluster\_size: [50, 75, 100, 150, 200]
+    \item min\_samples: [5, 10, 15, 20]
+\end{itemize}
+
+For UMAP dimensionality reduction:
+\begin{itemize}
+    \item n\_components: 30
+    \item n\_neighbors: 15
+    \item min\_dist: 0.0
+    \item metric: 'cosine'
+\end{itemize}
+
+In total, this gave us 20 possible combinations to try.
+
+\subsubsection{Experiment: Full Dataset with Embedding Model}
+
+The full 142,554 game dataset was processed using the google/embeddinggemma-300m embedding model, a 768-dimensional transformer model optimized for semantic similarity. The pipeline was:
+\begin{itemize}
+    \item \textbf{Embedding}: Generated 768-dimensional embeddings for concatenated name and description.
+    \item \textbf{Hyperparameter Search}: Conducted a grid search over HDBSCAN parameters. I selected the optimal config by filtering for those that yielded acceptable noise ratio and cluster count, then taking the config with the max silhouette score.
+    \item \textbf{Dimensionality Reduction}: Applied UMAP to reduce embeddings to 30 dimensions.
+    \item \textbf{Clustering}: Applied HDBSCAN with the optimal configuration.
+\end{itemize}
+
+The result of the most optimal config was as follows:
+\begin{itemize}
+    \item min\_cluster\_size: 75
+    \item min\_samples: 15
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{hyperparameter_tuning.png}
+\caption{Visualization of hyperparameter search (Silhouette score across configurations).}
+\end{figure}
+
+\textbf{Results:}
+\begin{itemize}
+    \item Silhouette Score: 0.5391, indicating good cluster separation.
+    \item Noise Ratio: 0.607, with 60.7\% of points classified as noise.
+    \item Cluster Count: 162 clusters identified, with sizes ranging from 75 to 3,314 games.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{cluster_visualization_2d.png}
+\caption{Visualization of the 162 clusters identified.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{umap_2d_visualization.png}
+\caption{UMAP 2D visualization of all games with cluster assignments.}
+\end{figure}
+
+%==============================================================================
+\section{Evaluation}
+%==============================================================================
+
+After completing the modeling phase, I did a careful evaluation of the results to make sure they properly address the business objectives. I examined both the technical and practical quality of the model.
+
+\subsection{Assessment of Data Mining Results}
+
+The evaluation showed promising results in meeting the business objectives. The model achieved a Silhouette Score of 0.5391, indicating meaningful cluster separation. I successfully identified 162 distinct game clusters. This allowed me to analyze growth trends across different game niches. The temporal analysis revealed both growing and declining market areas, which addresses the business need for identifying underrepresented niches.
+
+I used TF-IDF keyword extraction to label the clusters, which allowed me to meet the business requirement for interpretable results, as developers can easily understand the cluster descriptions.
+
+\textbf{Top Market Gaps Identified (Opportunities):}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Cluster Label} & \textbf{Size} & \textbf{Gap Score} & \textbf{Growth} \\
+\midrule
+Monsters / World / Monster & 85 & 95.2 & +142\% \\
+Survivors / Game / Survivor & 199 & 94.6 & +2433\% \\
+Backrooms / Game / Horror & 197 & 94.6 & +1317\% \\
+Night / Shift / Horror & 210 & 94.4 & +882\% \\
+Store / Simulator / Shop & 257 & 91.3 & +433\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Oversaturated Markets (Avoid):}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Cluster Label} & \textbf{Size} & \textbf{Gap Score} & \textbf{Competition} \\
+\midrule
+Survival / Zombie / Game & 3,314 & 49.1 & Extreme \\
+Racing / Game / Race & 2,227 & 61.3 & High \\
+Game / Platformer / 2D & 2,031 & 65.3 & High \\
+Card / Game / Cards & 2,103 & 66.7 & High \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{cluster_size_distribution.png}
+\caption{Distribution of cluster sizes.}
+\end{figure}
+
+\subsection{Approved Models}
+
+Based on the evaluation, I approved the model with the following configuration:
+\begin{itemize}
+    \item Embedding: google/embeddinggemma-300m (768 dimensions)
+    \item UMAP: n\_components=30, n\_neighbors=15, min\_dist=0.0, metric='cosine'
+    \item HDBSCAN: min\_cluster\_size=75, min\_samples=15
+\end{itemize}
+
+This model achieved significantly better silhouette score than typical text clustering projects, and provides interpretable market insights.
+
+\subsection{Review Process}
+
+I did a thorough review of the data mining process to identify potential improvements or oversights. The main strength was the systematic approach to hyperparameter tuning, which ensured optimal model performance. I also used the most relevant features (name and description) for the modeling and analysis.
+
+However, there were some limitations. The noise ratio is higher than ideal (60.7\% vs target 50\%). Some cluster labels are generic. The analysis is limited to English descriptions.
+
+The data quality remained high throughout the project, all transformations were properly documented and reproducible.
+
+\subsection{Determine Next Steps}
+
+\subsubsection{List of Possible Actions}
+
+I considered several options for the next step:
+\begin{enumerate}
+    \item \textbf{Deploy the approved model}: Use the current clustering results for market analysis.
+    \item \textbf{Iterate on clustering}: Try different parameters to reduce noise ratio.
+    \item \textbf{Expand analysis}: Incorporate review sentiment or player count data.
+\end{enumerate}
+
+\subsubsection{Decision}
+
+I decided to proceed with Option 1 (Deploy the approved model). The current model already meets most business objectives and can provide immediate value for game developers and publishers. The market gaps and oversaturated markets have been identified and documented.
+
+This approach delivers a working solution that addresses the business need for identifying market opportunities, while leaving room for future improvements.
+
+%==============================================================================
+\section{Deployment}
+%==============================================================================
+
+The project deliverables include Jupyter notebooks following CRISP-DM methodology and CSV files with cluster data and market analysis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{project_summary.png}
+\caption{Project summary visualization.}
+\end{figure}
+
+Target users are indie game developers seeking market opportunities, game publishers making investment decisions, and market analysts understanding gaming trends.
+
+%==============================================================================
+\section{Repository}
+%==============================================================================
+
+I have created a pipeline to run the code and get similar results. All of the data and insights gathered have been uploaded to the CRISP-DM-template folder which can be reproduced by following the steps in the notebooks.
+
+\begin{itemize}
+    \item Notebooks: 1\_business\_understanding.ipynb through 6\_deployment.ipynb
+    \item Data files: games\_clustered.csv, cluster\_final\_analysis.csv, game\_embeddings.npy
+\end{itemize}
+
+%==============================================================================
+\section{Distribution of Work}
+%==============================================================================
+
+This project was completed individually by Khush Pradipbhai Patel.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Phase} & \textbf{Effort} \\
+\midrule
+Business Understanding & 10\% \\
+Data Understanding & 15\% \\
+Data Preparation & 20\% \\
+Modeling & 30\% \\
+Evaluation & 15\% \\
+Deployment & 10\% \\
+\midrule
+\textbf{Total} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

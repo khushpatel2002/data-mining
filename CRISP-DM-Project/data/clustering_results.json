@@ -1,0 +1,248 @@
+{
+  "timestamp": "2026-01-20T01:17:23.894897",
+  "n_games": 142554,
+  "embedding_dim": 768,
+  "umap_params": {
+    "n_components": 30,
+    "n_neighbors": 15,
+    "min_dist": 0.0,
+    "metric": "cosine"
+  },
+  "hdbscan_params": {
+    "min_cluster_size": 75,
+    "min_samples": 15,
+    "cluster_selection_method": "eom"
+  },
+  "metrics": {
+    "n_clusters": 162,
+    "n_noise": 86586,
+    "noise_ratio": 0.6073908834546908,
+    "silhouette_score": 0.5390998721122742,
+    "min_cluster_size": 75,
+    "max_cluster_size": 3314,
+    "mean_cluster_size": 345.48148148148147,
+    "median_cluster_size": 199.5
+  },
+  "grid_search_results": [
+    {
+      "min_cluster_size_param": 50,
+      "min_samples_param": 5,
+      "n_clusters": 250,
+      "n_noise": 82743,
+      "noise_ratio": 0.5804326781430195,
+      "silhouette_score": 0.5084639191627502,
+      "min_cluster_size": 50,
+      "max_cluster_size": 2066,
+      "mean_cluster_size": 239.244
+    },
+    {
+      "min_cluster_size_param": 50,
+      "min_samples_param": 10,
+      "n_clusters": 230,
+      "n_noise": 83477,
+      "noise_ratio": 0.585581604164036,
+      "silhouette_score": 0.5221560597419739,
+      "min_cluster_size": 50,
+      "max_cluster_size": 3314,
+      "mean_cluster_size": 256.8565217391304
+    },
+    {
+      "min_cluster_size_param": 50,
+      "min_samples_param": 15,
+      "n_clusters": 219,
+      "n_noise": 83954,
+      "noise_ratio": 0.5889277045891381,
+      "silhouette_score": 0.5267525911331177,
+      "min_cluster_size": 50,
+      "max_cluster_size": 3314,
+      "mean_cluster_size": 267.57990867579906
+    },
+    {
+      "min_cluster_size_param": 50,
+      "min_samples_param": 20,
+      "n_clusters": 199,
+      "n_noise": 78382,
+      "noise_ratio": 0.5498407620971701,
+      "silhouette_score": 0.42966344952583313,
+      "min_cluster_size": 50,
+      "max_cluster_size": 6333,
+      "mean_cluster_size": 322.47236180904525
+    },
+    {
+      "min_cluster_size_param": 75,
+      "min_samples_param": 5,
+      "n_clusters": 184,
+      "n_noise": 82421,
+      "noise_ratio": 0.578173884983936,
+      "silhouette_score": 0.5078762769699097,
+      "min_cluster_size": 75,
+      "max_cluster_size": 3046,
+      "mean_cluster_size": 326.8097826086956
+    },
+    {
+      "min_cluster_size_param": 75,
+      "min_samples_param": 10,
+      "n_clusters": 172,
+      "n_noise": 84163,
+      "noise_ratio": 0.5903938156768663,
+      "silhouette_score": 0.5033031702041626,
+      "min_cluster_size": 75,
+      "max_cluster_size": 3314,
+      "mean_cluster_size": 339.4825581395349
+    },
+    {
+      "min_cluster_size_param": 75,
+      "min_samples_param": 15,
+      "n_clusters": 162,
+      "n_noise": 86586,
+      "noise_ratio": 0.6073908834546908,
+      "silhouette_score": 0.5390998721122742,
+      "min_cluster_size": 75,
+      "max_cluster_size": 3314,
+      "mean_cluster_size": 345.48148148148147
+    },
+    {
+      "min_cluster_size_param": 75,
+      "min_samples_param": 20,
+      "n_clusters": 146,
+      "n_noise": 79442,
+      "noise_ratio": 0.5572765408196192,
+      "silhouette_score": 0.4407447278499603,
+      "min_cluster_size": 76,
+      "max_cluster_size": 6333,
+      "mean_cluster_size": 432.2739726027397
+    },
+    {
+      "min_cluster_size_param": 100,
+      "min_samples_param": 5,
+      "n_clusters": 147,
+      "n_noise": 82848,
+      "noise_ratio": 0.5811692411296772,
+      "silhouette_score": 0.4896312952041626,
+      "min_cluster_size": 103,
+      "max_cluster_size": 3046,
+      "mean_cluster_size": 406.16326530612247
+    },
+    {
+      "min_cluster_size_param": 100,
+      "min_samples_param": 10,
+      "n_clusters": 138,
+      "n_noise": 83561,
+      "noise_ratio": 0.5861708545533623,
+      "silhouette_score": 0.49634894728660583,
+      "min_cluster_size": 100,
+      "max_cluster_size": 3314,
+      "mean_cluster_size": 427.4855072463768
+    },
+    {
+      "min_cluster_size_param": 100,
+      "min_samples_param": 15,
+      "n_clusters": 136,
+      "n_noise": 86615,
+      "noise_ratio": 0.6075943151367201,
+      "silhouette_score": 0.5349746346473694,
+      "min_cluster_size": 102,
+      "max_cluster_size": 3314,
+      "mean_cluster_size": 411.31617647058823
+    },
+    {
+      "min_cluster_size_param": 100,
+      "min_samples_param": 20,
+      "n_clusters": 122,
+      "n_noise": 78366,
+      "noise_ratio": 0.5497285239277747,
+      "silhouette_score": 0.45998817682266235,
+      "min_cluster_size": 100,
+      "max_cluster_size": 6333,
+      "mean_cluster_size": 526.1311475409836
+    },
+    {
+      "min_cluster_size_param": 150,
+      "min_samples_param": 5,
+      "n_clusters": 3,
+      "n_noise": 351,
+      "noise_ratio": 0.0024622248411128415,
+      "silhouette_score": 0.2741740047931671,
+      "min_cluster_size": 269,
+      "max_cluster_size": 141167,
+      "mean_cluster_size": 47401.0
+    },
+    {
+      "min_cluster_size_param": 150,
+      "min_samples_param": 10,
+      "n_clusters": 110,
+      "n_noise": 83904,
+      "noise_ratio": 0.5885769603097774,
+      "silhouette_score": 0.4980551302433014,
+      "min_cluster_size": 150,
+      "max_cluster_size": 3386,
+      "mean_cluster_size": 533.1818181818181
+    },
+    {
+      "min_cluster_size_param": 150,
+      "min_samples_param": 15,
+      "n_clusters": 3,
+      "n_noise": 351,
+      "noise_ratio": 0.0024622248411128415,
+      "silhouette_score": 0.2741740047931671,
+      "min_cluster_size": 269,
+      "max_cluster_size": 141167,
+      "mean_cluster_size": 47401.0
+    },
+    {
+      "min_cluster_size_param": 150,
+      "min_samples_param": 20,
+      "n_clusters": 3,
+      "n_noise": 351,
+      "noise_ratio": 0.0024622248411128415,
+      "silhouette_score": 0.2741740047931671,
+      "min_cluster_size": 269,
+      "max_cluster_size": 141167,
+      "mean_cluster_size": 47401.0
+    },
+    {
+      "min_cluster_size_param": 200,
+      "min_samples_param": 5,
+      "n_clusters": 3,
+      "n_noise": 351,
+      "noise_ratio": 0.0024622248411128415,
+      "silhouette_score": 0.2741740047931671,
+      "min_cluster_size": 269,
+      "max_cluster_size": 141167,
+      "mean_cluster_size": 47401.0
+    },
+    {
+      "min_cluster_size_param": 200,
+      "min_samples_param": 10,
+      "n_clusters": 4,
+      "n_noise": 631,
+      "noise_ratio": 0.004426392805533342,
+      "silhouette_score": -0.08563000708818436,
+      "min_cluster_size": 252,
+      "max_cluster_size": 140635,
+      "mean_cluster_size": 35480.75
+    },
+    {
+      "min_cluster_size_param": 200,
+      "min_samples_param": 15,
+      "n_clusters": 3,
+      "n_noise": 351,
+      "noise_ratio": 0.0024622248411128415,
+      "silhouette_score": 0.2741740047931671,
+      "min_cluster_size": 269,
+      "max_cluster_size": 141167,
+      "mean_cluster_size": 47401.0
+    },
+    {
+      "min_cluster_size_param": 200,
+      "min_samples_param": 20,
+      "n_clusters": 3,
+      "n_noise": 351,
+      "noise_ratio": 0.0024622248411128415,
+      "silhouette_score": 0.2741740047931671,
+      "min_cluster_size": 269,
+      "max_cluster_size": 141167,
+      "mean_cluster_size": 47401.0
+    }
+  ]
+}
